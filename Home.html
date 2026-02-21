@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Search Page</title>
+    <link rel="shortcut icon" href="./LOGO.png" type="image/x-icon">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+ <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <div class="header">
+      <div class="logo">Jobs <span> Seeker</span></div>
+
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+
+        <div class="dropdown">
+          <a href="#">Jobs</a>
+          <div class="dropdown-content">
+            <a href="./IT.html">Technology / IT Jobs</a>
+            <a href="#">Finance & Accounting Jobs</a>
+            <a href="#">Healthcare & Medical Jobs</a>
+            <a href="#">Sales & Marketing Jobs</a>
+            <a href="#">Engineering & Manufacturing Jobs</a>
+            <a href="#">Education & Training Jobs</a>
+            <a href="#">Government & Public Sector Jobs</a>
+            <a href="#">Creative & Design Jobs</a>
+             <a href="#"> More jobs -></a>
+
+          </div>
+        </div>
+        <a href="Resume.html">Resume Service</a>
+        <a href="#">Stories</a>
+        <a href="./Login.html"><button class="auth-btn">Login</button></a>
+         
+      </div>
+    </div>
+
+    <div class="hero-section">
+      <div class="hero-content">
+        <div class="hero-text">
+          WE MAKE YOUR JOB SEARCH
+
+          <div class="vertical-box">
+            <div class="vertical-text">
+              <div>Easier</div>
+              <div>Faster</div>
+              <div>Simpler</div>
+              <div>Easier</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-wrapper" id="searchWrapper">
+          <div class="search-box" id="searchBar">
+            <select>
+              <option selected disabled>Enter Skills / Designation</option>
+              <option>Python Developer</option>
+              <option>Java Developer</option>
+              <option>Web Developer</option>
+              <option>Django Developer</option>
+              <option>Full Stack Developer</option>
+              <option>Software Engineer</option>
+              <option>Power BI</option>
+              <option>Data Science</option>
+              <option>Data Analytics</option>
+            </select>
+
+            <select>
+              <option selected disabled>Select Experience</option>
+              <option>Fresher</option>
+              <option>1 Year</option>
+              <option>2 Years</option>
+              <option>3 Years</option>
+              <option>5 Years</option>
+            </select>
+
+            <select>
+              <option selected disabled>Enter Location</option>
+              <option>Chennai</option>
+              <option>Patna</option>
+              <option>Mumbai</option>
+              <option>Hyderabad</option>
+              <option>Bangalore</option>
+            </select>
+
+            <button class="find-btn">Let's Find</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="job-section">
+      <h2>Browse Jobs by Sector</h2>
+
+      <div id="jobSectorCarousel" class="carousel slide" data-bs-ride="false">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="carousel-item-content">
+              <div class="card job-card">
+                <div class="card-header">
+                  <i class="bi bi-cpu-fill"></i>IT & Technology
+                </div>
+                <div class="card-body">
+                  <a href="./IT.html" class="btn btn-success">View 45k+ Jobs</a>
+                </div>
+              </div>
+
+              <div class="card job-card">
+                <div class="card-header">
+                  <i class="bi bi-graph-up-arrow"></i>Finance & Accts
+                </div>
+                <div class="card-body">
+                  <a href="#" class="btn btn-success">View 12k+ Jobs</a>
+                </div>
+              </div>
+
+              <div class="card job-card">
+                <div class="card-header">
+                  <i class="bi bi-heart-pulse-fill"></i>Healthcare
+                </div>
+                <div class="card-body">
+                  <a href="#" class="btn btn-success">View 18k+ Jobs</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="carousel-item-content">
+              <div class="card job-card">
+                <div class="card-header">
+                  <i class="bi bi-currency-dollar"></i>Sales & Marketing
+                </div>
+                <div class="card-body">
+                  <a href="#" class="btn btn-success">View 25k+ Jobs</a>
+                </div>
+              </div>
+
+              <div class="card job-card">
+                <div class="card-header">
+                  <i class="bi bi-tools"></i>Engineering
+                </div>
+                <div class="card-body">
+                  <a href="#" class="btn btn-success">View 15k+ Jobs</a>
+                </div>
+              </div>
+
+              <div class="card job-card">
+                <div class="card-header">
+                  <i class="bi bi-book-fill"></i>Education
+                </div>
+                <div class="card-body">
+                  <a href="#" class="btn btn-success">View 8k+ Jobs</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#jobSectorCarousel"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#jobSectorCarousel"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="info-footer-break">
+      <h4>Ready to take the next step in your career?</h4>
+      <p>
+        Explore millions of listings, upload your resume, and get personalized
+        job alerts today. <br />Your dream job is waiting!
+      </p>
+      <a href="./Register.html" class="btn btn-primary btn-lg auth-btn"
+        >Get Started Now</a
+      >
+    </div>
+
+    <footer class="footer">
+      <div class="footer-container">
+           <div class="socials">
+             <h4>Follower Us</h4>
+             <h5> Jobs Seeker</h5>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+        </div>
+        <div>
+          <h4>ABOUT</h4>
+          <p><a href="#">Contact Us</a></p>
+          <p><a href="#">About Us</a></p>
+          <p><a href="#">Careers</a></p>
+          <p><a href="#">Press</a></p>
+        </div>
+        <div>
+          <h4>For Candidate </h4>
+          <p><a href="#">Create Resume</a></p>
+        </div>
+        <div>
+          <h4>For Employer</h4>
+          <p><a href="#">Post a Job</a></p>
+        </div>
+         <div>
+          <h4>Helpful Resources</h4>
+          <p><a href="#">Site Map</a></p>
+          <p><a href="#">Security Advice</a></p>
+          <p><a href="#">Fraud Alert</a></p>
+        </div>
+      
+
+      
+        <p>© 2025 Yaswanth.com</p>
+      </div>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

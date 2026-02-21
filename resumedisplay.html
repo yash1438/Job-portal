@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Resume</title>
+    <link rel="stylesheet" href="resumedisplay.css" />
+  </head>
+  <body>
+    <div class="resume-container" id="resumeContent">
+      <header class="contact-info">
+        <h1 id="resName">Your Full Name</h1>
+        <div class="contact-details">
+          <p><strong>Email:</strong> <span id="resEmail"></span></p>
+          <p><strong>Phone:</strong> <span id="resPhone"></span></p>
+          <p><strong>Address:</strong> <span id="resAddress"></span></p>
+              <section class="resume-section">
+        <h2>Portfolio & Links</h2>
+        <ul id="resLinks" class="links-list"></ul>
+      </section>
+        </div>
+      </header>
+
+      <section class="resume-section">
+        <h2>Professional Summary</h2>
+        <p id="resProfessionalSummary"></p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <ul id="resSkills" class="skills-list"></ul>
+      </section>
+
+      <section class="resume-section">
+        <h2>Education</h2>
+        <pre id="resEducation" class="education-entries"></pre> 
+      </section>
+
+      <section class="resume-section">
+        <h2>Certifications</h2>
+        <pre id="resCertifications" class="certification-entries"></pre>
+      </section>
+
+   
+
+      <section class="resume-section">
+        <h2>References</h2>
+        <p id="resReferences"></p>
+      </section>
+    </div>
+
+    <button id="downloadButton">Download PDF</button>
+
+    <script src="resume.js"></script>
+  </body>
+</html>

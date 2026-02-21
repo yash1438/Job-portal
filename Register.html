@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Account</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f6ff;
+        }
+
+        .main-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* LEFT SIDE */
+        .left-section {
+            width: 45%;
+            background: #eaf2ff;
+            padding: 60px;
+            border-top-right-radius: 50px;
+            border-bottom-right-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-section h1 {
+            color: #1b1b1b;
+            margin-bottom: 10px;
+            font-size: 36px;
+            line-height: 40px;
+        }
+
+        .left-section p {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .left-img {
+            width: 350px;
+            margin-top: 20px;
+        }
+
+        /* RIGHT SIDE */
+        .right-section {
+            width: 55%;
+            background: white;
+            padding: 50px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 	
+        }
+
+        .right-section h2 {
+            text-align: left;
+            margin-bottom: 30px;
+            font-size: 26px;
+            color: #1b1b1b;
+        }
+
+        label {
+            font-weight: bold;
+            color: #444;
+            margin-top: 15px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        /* Style for the File Input */
+        .file-input-container {
+            border: 2px dashed #9569e8;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 8px;
+            text-align: center;
+            cursor: pointer;
+            background-color: #f7f3ff;
+            transition: background-color 0.2s;
+        }
+
+        .file-input-container:hover {
+            background-color: #eee9ff;
+        }
+
+        .file-input-container input[type="file"] {
+            display: none;
+        }
+
+        .file-input-container span {
+            color: #7035e5;
+            font-weight: normal;
+        }
+        
+        .file-name {
+            display: block;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #555;
+            font-weight: normal;
+        }
+
+        /* Button */
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #9569e8;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background: #7a57e8;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .login-link a {
+            color: #7035e5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+                height: auto;
+            }
+            .left-section, .right-section {
+                width: 100%;
+                border-radius: 0;
+                padding: 40px;
+            }
+            .left-img {
+                width: 150px;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="left-section">
+        <h1>Start your career<br>journey with us</h1>
+        <p>Find jobs worldwide that match your<br> profile: Faster, simpler, and easier.</p>
+          <img src="./image.png" class="left-img" alt="img">
+
+    </div>
+
+    <div class="right-section">
+
+        <h2>Create your account!</h2>
+
+        <form id="registration-form">
+            <label for="Name">Name*</label>
+            <input type="text" id="mobile" placeholder="Enter your name" required>
+            <label for="mobile">Mobile Number*</label>
+            <input type="tel" id="mobile" placeholder="Enter your mobile number" required>
+            
+            <label for="password">Password*</label>
+            <input type="password" id="password" placeholder="Choose a secure password" required>
+
+            <label for="resume">Upload Resume</label>
+            <div class="file-input-container" onclick="document.getElementById('resume').click();">
+                <span>Click to upload</span> or drag and drop your CV (PDF or DOCX)
+                <input type="file" id="resume" accept=".pdf,.docx">
+                <span class="file-name" id="file-name-display">No file chosen</span>
+            </div>
+
+            <button type="submit" class="register-btn">Register</button>
+
+            <div class="login-link">
+                Already have an account? <a href="./Login.html">Login</a>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    // Handle file input change to display the selected file name
+    const resumeInput = document.getElementById('resume');
+    const fileNameDisplay = document.getElementById('file-name-display');
+
+    resumeInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            fileNameDisplay.textContent = this.files[0].name;
+        } else {
+            fileNameDisplay.textContent = 'No file chosen';
+        }
+    });
+
+    // Handle form submission (Simulated server-side logic)
+    const form = document.getElementById('registration-form');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Stop the default form submission
+
+        const mobile = document.getElementById('mobile').value;
+        const password = document.getElementById('password').value;
+        const resumeFile = resumeInput.files.length > 0 ? resumeInput.files[0] : null;
+
+        console.log('--- Registration Data Submitted (SIMULATION) ---');
+        console.log('Mobile Number:', mobile);
+        console.log('Password:', '***hidden***');
+        
+        if (resumeFile) {
+            console.log('Resume File Name:', resumeFile.name);
+            alert('Registration successful! Resume uploaded: ' + resumeFile.name);
+        } else {
+            console.log('No resume uploaded.');
+            alert('Registration successful! (No resume uploaded)');
+        }
+        
+        // You would use fetch/XHR to send data to the server here.
+    });
+</script>
+
+</body>
+</html>

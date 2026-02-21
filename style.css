@@ -1,0 +1,457 @@
+ body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f2f7ff;
+        /* Padding for the fixed header */
+        padding-top: 100px;
+        background-image: url(./coffee.jpg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      /* Header */
+      .header {
+        background: aliceblue;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        /* Fixed positioning */
+        position: fixed;
+        top: 0;
+        width: 100%;
+        box-sizing: border-box;
+        z-index: 1000;
+      }
+      
+
+      .logo {
+        font-size: 28px;
+        color: #151515;
+        font-weight: bold;
+      }
+      .logo span {
+    color: #ff5733;  /* Put any color you like */
+    font-weight: bold;
+}
+
+      .nav-links {
+        display: flex;
+        gap: 25px;
+        font-size: 18px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+      }
+
+      /* Dropdown specific styles */
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9;
+        min-width: 200px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        top: 100%;
+        left: 0;
+        border-radius: 5px;
+        padding: 10px 0;
+      }
+
+      .dropdown-content a {
+        color: #333;
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        font-weight: normal;
+        font-size: 16px;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #e0e0e0;
+        color: #a0e400;
+      }
+
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      /* End of Dropdown specific styles */
+
+      /* Login/Register Buttons */
+      .auth-btn {
+        padding: 8px 16px;
+        background: #8fd63a;
+        color: white !important;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        padding: 50px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* New container for text and search bar */
+      .hero-content {
+        flex: 1;
+        padding-right: 30px;
+      }
+
+      .hero-text {
+        display: flex;
+        align-items: center;
+        font-size: 40px;
+        font-weight: bold;
+        color: rgb(3, 204, 244);
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
+
+      .vertical-box {
+        display: inline-block;
+        height: 50px;
+        overflow: hidden;
+        vertical-align: middle;
+        margin-left: 10px;
+      }
+
+      .vertical-text {
+        display: flex;
+        flex-direction: column;
+        animation: verticalScroll 7s linear infinite;
+      }
+
+      .vertical-text div {
+        height: 50px;
+        line-height: 50px;
+        font-size: 40px;
+        font-weight: bold;
+        color: rgb(239, 61, 82);
+      }
+
+      @keyframes verticalScroll {
+        0%,
+        14.28% {
+          transform: translateY(0);
+        }
+        28.56% {
+          transform: translateY(-50px);
+        }
+        42.84% {
+          transform: translateY(-50px);
+        }
+        57.12% {
+          transform: translateY(-100px);
+        }
+        71.4% {
+          transform: translateY(-100px);
+        }
+        85.7% {
+          transform: translateY(-150px);
+        }
+        100% {
+          transform: translateY(-150px);
+        }
+      }
+
+      /* Search Wrapper: Necessary to hold space when search box becomes sticky */
+      .search-wrapper {
+        /* Adjusted height to better match the content */
+        height: 70px;
+        max-width: 70%; /* Match max-width of search-box */
+      }
+
+      /* Search Box */
+      .search-box {
+        margin-top: 30px;
+        background: white;
+        padding: 10px; /* Increased padding */
+        display: flex;
+        /* Changed gap to a smaller value for better spacing */
+        gap: 10px;
+        align-items: center;
+        border-radius: 10px; /* Rounded corners */
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        width: 100%; /* Fill the wrapper width */
+        max-width: 700px; /* Max width for a clean look on very large screens */
+        box-sizing: border-box;
+      }
+
+      /* New CSS for Controls inside search box */
+      .search-box select {
+        padding: 10px; /* Increased padding */
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        /* Use Flexbox sizing instead of fixed percentages */
+        flex-grow: 1;
+        width: auto; /* Override old width */
+        outline: none;
+      }
+
+      .find-btn {
+        height: 40px;
+        /* Use fixed width for the button, adjust height to match input fields */
+        width: 120px;
+        background: #8fd63a; /* Match login/register button color */
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0; /* Prevent shrinking */
+      }
+
+      /* *** STICKY SEARCH BAR STYLES (MODIFIED) *** */
+      .sticky-search {
+        position: fixed !important;
+        top: 100px; /* Right below the fixed header */
+        width: 100%; /* Full width */
+        max-width: none !important; /* Override max width */
+        padding: 10px 50px !important; /* Add padding on the sides */
+        left: 0;
+        transform: none !important; /* Reset centering transform */
+        z-index: 999;
+        background: aliceblue; /* Match header background */
+        border-radius: 0 !important; /* No rounded corners when fixed */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+        margin-top: 0 !important;
+        /* Apply internal padding to the search bar content */
+        justify-content: center;
+      }
+
+      /* When sticky, make the search box itself max-width for internal centering */
+      .sticky-search > .search-box {
+        max-width: 1200px; /* Max content width */
+        width: 100%;
+        margin: 0;
+      }
+      /* End of STICKY SEARCH BAR STYLES */
+
+      /* ========================================= */
+      /* 3-ITEM BOOTSTRAP CAROUSEL STYLING */
+      /* ========================================= */
+      .job-section {
+        background-image: url(./city_skyline.jpg);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        padding: 60px 0 80px 0;
+        position: relative;
+        z-index: 1;
+        color: white;
+        margin-top: 40px;
+      }
+
+      .job-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        /* background-color: rgba(0, 0, 0, 0.6); */
+        z-index: -1;
+      }
+
+      .job-section h2 {
+        color: white !important;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        margin-bottom: 50px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      /* Container for the carousel items */
+      .carousel-item-content {
+        display: flex;
+        justify-content: space-around; /* Space items evenly */
+        padding: 20px 0;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Card Styling (Slightly adjusted for 3 items) */
+      .job-card {
+        width: 30%; /* Take up roughly 1/3 of the container width */
+        max-width: 300px;
+        /* Removed fixed height and adjusted padding to be cleaner */
+        height: 200px; /* Set a consistent height */
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        background-color: white;
+        transition: transform 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        border: none;
+      }
+
+      .job-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .job-card .card-header {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #333;
+        background-color: #f0fdf0;
+        padding: 15px 5px;
+        border-bottom: 1px solid #eee;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .job-card .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px; /* Reduced body padding */
+        flex-grow: 1;
+      }
+      
+      /* Updated Icon styling to be more visible */
+      .job-card i {
+        font-size: 1.8rem; /* Increased size */
+        color: #8fd63a;
+        margin-right: 5px; /* Added spacing to header icon */
+        margin-bottom: 0; /* Removed margin from body icon as it's not used there now */
+      }
+
+      .job-card .card-header i {
+          margin-right: 5px;
+      }
+
+      .job-card .btn {
+        width: 90%; /* Slight margin from card edges */
+        padding: 8px 15px; /* Adjusted button size */
+        border-radius: 6px;
+        font-weight: 600;
+        margin-top: 5px;
+      }
+
+      /* Control Button Styling */
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 5%; /* Smaller control area */
+      }
+      .carousel-control-prev-icon,
+      .carousel-control-next-icon {
+        background-color: rgba(0, 0, 0, 0.7);
+        border-radius: 50%;
+        padding: 15px;
+      }
+
+      /* NEW STYLES FOR BOTTOM SECTION */
+      .info-footer-break {
+        background-color: #f0f8ff;
+        padding: 60px 20px;
+        text-align: center;
+        border-top: 5px solid #a0e400;
+        color: #333;
+      }
+
+      .info-footer-break h4 {
+        color: #03ccf4;
+        font-size: 2rem;
+        margin-bottom: 15px;
+      }
+
+      /* ========================================= */
+      /* FOOTER STYLING IMPROVEMENT */
+      /* ========================================= */
+
+      .footer {
+        background: #333; /* Slightly lighter dark gray */
+        color: #f5f5f5; /* Light gray text */
+        padding: 50px 20px 20px;
+        margin-top: 0; /* Remove top margin, rely on padding */
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px; /* Increased gap for better spacing */
+        padding-bottom: 20px;
+      }
+      .footer-container h4 {
+        color: #a0e400; /* Use site's accent green for headings */
+        margin: 0 0 15px; /* Increased margin below headings */
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+      .footer-container p {
+        margin-bottom: 5px; /* Tighten line spacing */
+        font-size: 0.95rem;
+      }
+      .footer-container a {
+        color: #ccc; /* Slightly lighter link color */
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-container a:hover {
+        color: #a0e400; /* Highlight green on hover */
+      }
+      
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 20px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid #555; /* Lighter separator line */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /* Ensure responsiveness */
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+      
+      .socials i {
+        font-size: 1.5rem;
+        color: #f5f5f5;
+        margin-right: 15px; /* Increased spacing */
+        transition: color 0.2s;
+      }
+      .socials i:hover {
+          color: #a0e400; /* Highlight green on hover */
+      }
+      
+      /* Fix for small screens */
+      @media (max-width: 768px) {
+          .footer-bottom {
+              justify-content: center;
+              text-align: center;
+          }
+          .socials {
+              margin-bottom: 15px;
+          }
+      }
+  

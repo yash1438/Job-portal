@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Job Listings - Simplified Cards</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+
+        .container {
+            /* max-width: 500px; Slimmer for essential info */
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .job-list {
+            display: flex;
+            width: 100%;
+            gap: 2%;
+        }
+
+        /* --- Individual Job Card DIV --- */
+        .job-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            padding: 15px 20px; 
+            width: 100%;
+            margin-bottom: 15px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .job-card h2 {
+            color: #333;
+            font-size: 1.3em;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .company-name {
+            color: #007bff;
+            font-size: 1em;
+            margin-bottom: 0;
+            font-weight: bold;
+        }
+
+        /* --- Essential Details Section (Location only) --- */
+        .essential-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 5px 0;
+            border-top: 1px dashed #eee;
+            border-bottom: 1px dashed #eee;
+            font-size: 0.9em;
+        }
+
+        .location {
+            font-weight: 500;
+            color: #6c757d;
+            
+        }
+
+        /* --- Details Button Style (as a link) --- */
+        .details-btn-link {
+            display: block;
+            text-align: center;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            background-color: #007bff; /* Blue for Details */
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        .details-btn-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>IT Job Openings</h1>
+        <div class="job-list">
+            
+            <div class="job-card">
+                <div class="company-name">TechGlobal Solutions</div>
+                <h2>Senior Full Stack Developer</h2>
+                
+                <div class="essential-details">
+                    <!-- <span class="label">Location:</span> -->
+                    <span class="location">Bangalore, India (Hybrid)</span>
+                </div>
+                
+                <a href="details_page.html" class="details-btn-link">Details</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-name">Innovatech Corp</div>
+                <h2>Cloud Security Engineer</h2>
+                
+                <div class="essential-details">
+                    <!-- <span class="label">Location:</span> -->
+                    <span class="location">New York, USA (Remote)</span>
+                </div>
+
+                <a href="detail_page.html" class="details-btn-link">Details</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-name">DataStream Analytics</div>
+                <h2>Junior Data Analyst</h2>
+                
+                <div class="essential-details">
+                    <!-- <span class="label">Location:</span> -->
+                    <span class="location"> Hyderabad, India (Hybrid)</span>
+                </div>
+                <a href="details.html" class="details-btn-link">Details</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-name">Quantum Systems</div>
+                <h2>Python Developer</h2>
+                
+                <div class="essential-details">
+                    <!-- <span class="label">Location:</span> -->
+                    <span class="location">Berlin, Germany (Remote)</span>
+                </div>
+                <a href="pd.html" class="details-btn-link">Details</a>
+            </div>
+                        <div class="job-card">
+                <div class="company-name">Global Startup Summit</div>
+                <h2>Java Developer</h2>
+                
+                <div class="essential-details">
+                    <!-- <span class="label">Location:</span> -->
+                    <span class="location">Hyderabad (on-site)</span>
+                </div>
+                <a href="jd.html" class="details-btn-link">Details</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
